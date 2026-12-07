@@ -725,40 +725,44 @@ window.INSPECTOR_DATA = {
 
   "proj-dexgraspvla": {
     id: "proj-dexgraspvla",
-    code: "PROJ // 02",
+    code: "PROJ // 01",
     category: "3D Vision & Robotics",
-    title: "DexGraspVLA MuJoCo Bridge — 25-DoF Vision-Language-Action Dexterous Grasping",
-    subtitle: "7th-Sem Minor Project · 7-DoF Franka Panda + 18-DoF Shadow Hand + SAM 2 + Cutie + DINOv2",
-    timeline: "Nov 2025 – Dec 2025",
-    commits: "DexGraspVLA Simulation Port",
-    role: "Lead Robotics & VLA Researcher",
-    metricBadge: "6-DoF ↔ 18-DoF Kinematic Bridge",
+    title: "DexForgeVLA (v1.0.0) — 28-DoF Physics-Grounded Dexterous Manipulation Studio",
+    subtitle: "Open-Source MuJoCo Studio · 4 GB VRAM · Pluggable VLA API Kit · Windows / Linux / macOS Releases",
+    timeline: "Nov 2025 – Dec 2026",
+    commits: "DexForgeVLA v1.0.0 (Open-Source Release)",
+    role: "Creator & Lead Engineer",
+    metricBadge: "89.3% Tactile Pass · v1.0.0 Releases",
     filterTag: "robotics",
-    summary: "Replaced proprietary physical robot hardware dependencies in DexGraspVLA with a thread-safe MuJoCo 3.x simulation bridge driving a 7-DoF Franka Emika Panda arm and an 18-DoF Shadow Dexterous Hand.",
-    problem: "DexGraspVLA was hard-coupled to proprietary RealMan RM65 and PsiBot G0-R hardware APIs and a 6-DoF inspire hand, making it impossible to run or benchmark in open-source physics simulation with a high-DoF anthropomorphic hand.",
+    summary: "An open-source 28-DoF robotic manipulation & imitation-learning studio (7-DoF Panda + 18-DoF Shadow Hand + 3-DOF active head gimbal) running on a 4 GB laptop GPU with zero Isaac Sim — shipped with standalone v1.0.0 GitHub Releases and full video deep-dive blogs.",
+    problem: "Most dexterous VLA research assumes H100 clusters and proprietary simulators. DexForgeVLA uses simulation's full controllability to forge tactile, geometry-grounded policies that survive constrained real-world controls.",
     pipeline: [
-      { step: "01", name: "Lang Prompt + RGB-D", desc: "Dual MuJoCo cameras (head + wrist) @ 60Hz" },
-      { step: "02", name: "SAM 2 + Cutie Tracker", desc: "Upgraded temporal object mask tracking" },
-      { step: "03", name: "DINOv2 + Diffusion", desc: "VLA feature extraction & grasp trajectory policy" },
-      { step: "04", name: "6-DoF ↔ 18-DoF Map", desc: "Bidirectional kinematic mapping for Shadow Hand" }
+      { step: "01", name: "28-DoF Multi-Physics", desc: "46 pure-Python USDCraft rigid, cloth, soft & hinged assets" },
+      { step: "02", name: "Vector-Field + EGGROLL", desc: "Opposing wrap fields + 879 KB 8 Hz tactile reflex (89.3%)" },
+      { step: "03", name: "Human N-Keyframes", desc: "25-DoF FK↔IK, eigengrasps & cross-object imitation" },
+      { step: "04", name: "vla_api + Releases", desc: "Pluggable SDK/HTTP server & Win/Linux/macOS v1.0.0 apps" }
     ],
     deepDive: [
       {
-        title: "Bidirectional 6-DoF ↔ 18-DoF Shadow Hand Kinematic Mapping",
-        detail: "Designed an analytical joint coupling transformation that maps the Diffusion Policy's 6-DoF hand action space onto the 18-DoF actuated joints of the Shadow Dexterous Hand (distributing flexion across proximal, middle, and distal phalanges plus thumb opposition) and inversely compresses 18-DoF proprioceptive state back into 6-DoF policy observations."
+        title: "v1.0.0 GitHub Releases & Full Technical Write-Ups",
+        detail: "Published standalone Windows, Linux, and macOS binaries under GitHub Releases (`v1.0.0`). For the full 11-phase engineering post-mortem, architecture Mermaid diagram, 20 screenshots, and cursor-highlighted walkthrough videos, read the linked **Deep-Dive Blog** or **2-Min Glance Summary**."
       },
       {
-        title: "SAM v1 → SAM 2 + Cutie Upgrade & DINOv2 Attention Visualizer",
-        detail: "Upgraded the visual perception front-end to Meta SAM 2 paired with Cutie video object segmentation, and built a non-blocking multiprocess visualization dashboard streaming live DINOv2 multi-head self-attention heatmaps during grasp execution."
+        title: "Honest v1.0.0 Status & Future Goals",
+        detail: "`v1.0.0` is an active early release welcoming contributors. Roadmap priorities: scaling `TinyTactVLA v2` (28-DoF) across all 46 USDCraft assets, improving deformable `flex_cloth` (45.5%) & `articulated` (40.0%) reliability, community adapters for OpenVLA/Octo/π0/SmolVLA, a zero-install `mujoco_wasm` browser studio, and sim-to-real hardware bridges."
       }
     ],
     benchmarks: [
-      { metric: "Simulated Manipulator Complexity", baseline: "Proprietary 6-DoF Hand", result: "7-DoF Panda + 18-DoF Shadow Hand", delta: "25-DoF Total Articulation" },
-      { metric: "Perception Stack", baseline: "Static SAM v1", result: "SAM 2 + Cutie + DINOv2 Heatmap UI", delta: "Real-Time Temporal Tracking" }
+      { metric: "Tactile Reflex Pick Pass (272 trials)", baseline: "78.3% Open-Loop", result: "89.3% (243/272)", delta: "1 Audited Fake Lift (vs 7)" },
+      { metric: "46-Asset USDCraft Multi-Physics", baseline: "25/46 Crashes", result: "0/46 Crashes · 65.2% Strict Pass", delta: "78.3% Sim-Verified" },
+      { metric: "Compact TinyTactVLA v2 (35.37M)", baseline: "554M Diffusion (1,257 ms)", result: "58 ms · 0.532 GB VRAM", delta: "93.8% RGB Contact (21× Faster)" }
     ],
-    stack: ["MuJoCo 3.x", "PyTorch", "Diffusion Policy (VLA)", "Meta SAM 2", "Cutie", "DINOv2", "Franka Panda / Shadow Hand"],
+    stack: ["MuJoCo 3.x", "PyTorch", "PySide6", "Open3D", "EGGROLL", "vla_api (HTTP/SDK)", "GitHub Releases"],
     links: [
-      { label: "GitHub Repo", url: "https://github.com/Anurag9689/DexGraspVLA" }
+      { label: "Deep-Dive Blog + 49s Video", url: "blog/post.html?slug=dexforgevla-deep-dive" },
+      { label: "2-Min Glance + Teaser", url: "blog/post.html?slug=dexforgevla-glance-summary" },
+      { label: "Releases v1.0.0", url: "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0" },
+      { label: "GitHub Repo", url: "https://github.com/Anurag9689/DexForgeVLA" }
     ]
   },
 
@@ -1081,34 +1085,43 @@ window.INSPECTOR_DATA = {
 
   "proj-quizzer": {
     id: "proj-quizzer",
-    code: "PROJ // 11",
+    code: "PROJ // 02",
     category: "Backend, WebRTC & Agents",
-    title: "Quizzer-Backend — Concurrent Go 1.23 Real-Time Multiplayer Quiz Engine",
-    subtitle: "Gorilla WebSockets + Go Channels + `atomic.Bool` + Auto-Expiring Room Timers",
-    timeline: "Apr 2025 – May 2025",
-    commits: "onlineQuizSystem",
-    role: "Backend Lead",
-    metricBadge: "Go 1.23 Concurrent WebSocket Hub",
+    title: "Quizzer — Live Full-Stack Classroom & Exam Platform (Deployed on GCP)",
+    subtitle: "Go WebSockets + React/Vite + SQLite WAL · Live at quizzer.feignbird.live ($0/mo on GCP + Cloudflare + Vercel)",
+    timeline: "Apr 2025 – Dec 2026",
+    commits: "onlineQuizSystem (Production GCP Deployment)",
+    role: "Full-Stack & Cloud Infrastructure Engineer",
+    metricBadge: "Live on GCP ($0/mo) · 6-Part Guide",
     filterTag: "systems",
-    summary: "A high-concurrency multiplayer quiz server written in Go 1.23 using Gorilla WebSockets, Go channels, `atomic.Bool`, and mutex-guarded session maps for live lobby discovery, synchronized countdowns, and real-time leaderboards.",
-    problem: "Handling hundreds of simultaneous student WebSocket connections submitting timed answers requires race-free state transitions and exact server-side timer expiration.",
+    summary: "A live, full-stack real-time classroom & competition quiz platform (Go WebSockets + React/Vite) with rich LaTeX/media authoring, live pause/lockout, item analysis, and a 7-workspace Admin Co-Host center — deployed at $0/mo on GCP.",
+    problem: "Delivering race-free live classrooms with rich math/media questions, exam integrity controls, and cross-teacher admin supervision while keeping cloud hosting at $0/month.",
     pipeline: [
-      { step: "01", name: "JWT RBAC Auth", desc: "Admin, Teacher & Student role-based access control" },
-      { step: "02", name: "Go Room Hub", desc: "Mutex-guarded session maps & broadcast channels" },
-      { step: "03", name: "time.AfterFunc", desc: "Server-authoritative question timers & atomic locks" },
-      { step: "04", name: "GORM + MySQL", desc: "Persists MCQ, MSQ & numeric evaluation scores" }
+      { step: "01", name: "React + Rich Studio", desc: "KaTeX LaTeX, code, media uploads, 5 question types & Question Bank" },
+      { step: "02", name: "Go WebSocket Hubs", desc: "Channels, mutex-guarded rooms, pause/lockout & Live Matrix" },
+      { step: "03", name: "Admin Co-Host Center", desc: "7 workspaces: live Co-Host takeover, People, Overrides & Audit Trail" },
+      { step: "04", name: "GCP $0/mo Production", desc: "e2-micro IPv6 VM + Caddy + IAP + daily GCS backups + Cloudflare" }
     ],
     deepDive: [
       {
-        title: "Lock-Safe WebSocket Room Lifecycle in Go 1.23",
-        detail: "Uses `sync.Mutex`, `atomic.Bool`, and Go channels to manage live lobby broadcasting, prevent late answer race conditions via `time.AfterFunc` triggers, and score MCQ, MSQ, and numerical questions in real time."
+        title: "Full-Stack Classroom, Analytics & Admin Platform",
+        detail: "Covers Student, Teacher, and Admin roles with 6-digit OTP verification, 8 exam integrity controls, Host-Paced & Self-Paced modes, Deep Item Analysis, and CSV/PDF reporting. Walk through all 36 screenshots in the linked **6-Part Illustrated Guide**."
+      },
+      {
+        title: "Zero-Cost Production Cloud Deployment on GCP",
+        detail: "Cross-compiles a static Go binary (`CGO_ENABLED=0`) deployed over **GCP IAP** to an IPv6-only **GCP Compute Engine `e2-micro` VM** running Caddy + systemd, backed by automated WAL-safe `sqlite3 .backup` snapshots to **GCP Cloud Storage** (14-day lifecycle), Cloudflare edge media caching, and Vercel SPA hosting."
       }
     ],
     benchmarks: [
-      { metric: "Concurrency Model", baseline: "Thread-per-Request", result: "Goroutines + Channels + atomic.Bool", delta: "Zero Race Conditions" }
+      { metric: "Production Cloud Cost", baseline: "Managed PaaS ($20–50/mo)", result: "$0.00 / month", delta: "GCP e2-micro + GCS + Cloudflare + Vercel" },
+      { metric: "Platform Documentation", baseline: "Backend API Only", result: "6-Part Illustrated Guide (36 Screenshots)", delta: "Live at quizzer.feignbird.live" }
     ],
-    stack: ["Go 1.23", "Gorilla WebSockets", "Gorilla Mux", "GORM", "MySQL", "JWT", "React 18"],
-    links: []
+    stack: ["Go", "Gorilla WebSockets", "React / Vite", "KaTeX", "SQLite WAL", "GCP (Compute Engine VM, Cloud Storage, IAP)", "Caddy", "Cloudflare", "Vercel"],
+    links: [
+      { label: "Live App", url: "https://quizzer.feignbird.live" },
+      { label: "6-Part Illustrated Guide", url: "blog/index.html?series=Quizzer%20Complete%20User%20Guide" },
+      { label: "GitHub Repo", url: "https://github.com/Anurag9689/Quizzer-Backend" }
+    ]
   },
 
   "proj-fcn-decode": {
@@ -1383,8 +1396,8 @@ window.SKILL_NODES = [
     items: ["sim-pnc-301", "obj-maker", "proj-chess-stream", "repetition-cerebro", "proj-synchub"]
   },
   {
-    name: "AWS (EC2 / S3) & Docker",
+    name: "AWS / GCP (VM, GCS) & Docker",
     category: "Systems, Backend & Cloud",
-    items: ["api-103", "gail-backend", "iit-mandi-health", "proj-synchub", "edu-ggsipu"]
+    items: ["proj-quizzer", "api-103", "iit-mandi-health", "proj-synchub", "edu-ggsipu", "gail-backend"]
   }
 ];

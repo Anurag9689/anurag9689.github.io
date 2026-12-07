@@ -117,22 +117,22 @@
   }
 
   const PROJECT_ITEMS = [
-    { id: "gail-backend", cat: "client" },
-    { id: "coal-india-rag", cat: "client" },
-    { id: "proj-welding-mujoco", cat: "robotics" },
     { id: "proj-dexgraspvla", cat: "robotics" },
+    { id: "proj-quizzer", cat: "backend" },
+    { id: "proj-welding-mujoco", cat: "robotics" },
+    { id: "proj-chess-stream", cat: "backend" },
+    { id: "proj-npc-world", cat: "backend" },
+    { id: "proj-synchub", cat: "backend" },
     { id: "proj-food101", cat: "aiml" },
     { id: "proj-i2v", cat: "aiml" },
     { id: "proj-amazon-ml", cat: "aiml" },
     { id: "proj-grammar-engine", cat: "aiml" },
-    { id: "proj-chess-stream", cat: "backend" },
-    { id: "proj-npc-world", cat: "backend" },
     { id: "proj-gemini-tutor", cat: "aiml" },
-    { id: "proj-synchub", cat: "backend" },
-    { id: "proj-quizzer", cat: "backend" },
     { id: "proj-fcn-decode", cat: "aiml" },
     { id: "proj-cuda-fractal", cat: "robotics" },
     { id: "proj-sunlink-face", cat: "backend" },
+    { id: "coal-india-rag", cat: "client" },
+    { id: "gail-backend", cat: "client" },
   ];
 
   let activeFilter = "all";

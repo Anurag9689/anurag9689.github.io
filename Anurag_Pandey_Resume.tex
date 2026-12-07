@@ -120,9 +120,15 @@
   \begin{itemize}[leftmargin=0.05in, label={}]
 
     \resumeProjectHeading
-      {\textbf{DexGraspVLA MuJoCo Simulation Bridge} $|$ \emph{MuJoCo, PyTorch, SAM 2, Cutie, DINOv2}}{Nov 2025 -- Dec 2025}
+      {\textbf{DexForgeVLA (28-DoF Manipulation Studio)} $|$ \emph{MuJoCo, PyTorch, PySide6, Open3D}}{\href{https://github.com/Anurag9689/DexForgeVLA}{GitHub} $|$ \href{https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0}{v1.0.0} $|$ \href{https://anurag9689.github.io/blog/post.html?slug=dexforgevla-deep-dive}{Blog} $|$ 2025 -- 2026}
       \resumeItemListStart
-        \resumeItem{Ported the DexGraspVLA policy to MuJoCo with a \textbf{7-DoF Panda arm + 18-DoF Shadow Hand}, custom \textbf{6D-to-18D kinematic mapping}, SAM 2 + Cutie mask tracking, and a live DINOv2 attention heatmap visualizer.}
+        \resumeItem{Built an open-source \textbf{28-DoF} dexterous manipulation \& imitation studio (7-DoF Panda + 18-DoF Shadow Hand + 3-DOF head gimbal) on \textbf{4 GB VRAM} with opposing vector-field graspability, evolved 879 KB EGGROLL tactile reflexes (\textbf{89.3\%} pass, 272 trials), 46 deformable/articulated assets, pluggable \texttt{vla\_api} SDK/HTTP kit, and cross-platform \textbf{v1.0.0 GitHub Releases}.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Quizzer -- Real-Time Classroom Quiz Platform} $|$ \emph{Go, WebSockets, React, SQLite WAL, GCP, Cloudflare}}{\href{https://quizzer.feignbird.live}{Live} $|$ \href{https://github.com/Anurag9689/Quizzer-Backend}{GitHub} $|$ \href{https://anurag9689.github.io/blog/index.html?series=Quizzer\%20Complete\%20User\%20Guide}{Guide} $|$ 2025 -- 2026}
+      \resumeItemListStart
+        \resumeItem{Built and deployed a real-time multi-role quiz platform (Go WebSocket hubs, rich LaTeX/media editor, live pause/lockout, item analysis, and 7-workspace Admin Co-Host center) at \textbf{\$0/mo} on a \textbf{GCP e2-micro VM} (IPv6 + Caddy + IAP) with automated WAL-safe \textbf{GCP Cloud Storage} backups, Cloudflare caching, and Vercel hosting.}
       \resumeItemListEnd
 
     \resumeProjectHeading
@@ -132,9 +138,9 @@
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{SyncHub (Dew Storage) \& Quizzer (Go Engine)} $|$ \emph{Flask, Go, WebSockets, AWS S3}}{\href{https://github.com/Anurag9689/SyncHub}{GitHub} $|$ 2024 -- 2025}
+      {\textbf{SyncHub (Dew Storage)} $|$ \emph{Python, Flask, SQLAlchemy, AWS S3}}{\href{https://github.com/Anurag9689/SyncHub}{GitHub} $|$ 2024 -- 2025}
       \resumeItemListStart
-        \resumeItem{Built \textbf{SyncHub}, an offline-first LAN object store auto-syncing local buckets to AWS S3, and \textbf{Quizzer-Backend}, a concurrent Go 1.23 WebSocket server using channels and mutex-guarded session hubs for multiplayer quizzes.}
+        \resumeItem{Built an offline-first LAN object store with local bucket partitioning and background delta sync to AWS S3 upon WAN restoration.}
       \resumeItemListEnd
 
   \end{itemize}
