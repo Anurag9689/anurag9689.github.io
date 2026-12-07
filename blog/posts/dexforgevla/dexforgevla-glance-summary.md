@@ -12,7 +12,7 @@ tags:
   - vision-language-action
   - embodied-ai
 repoUrl: "https://github.com/Anurag9689/DexForgeVLA"
-releaseUrl: "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0"
+releaseUrl: "https://github.com/Anurag9689/DexForgeVLA/releases/latest"
 coverImage: "./images/desktop_usdcraft_expanded_workbench.png"
 demoVideo: "./videos/dexforgevla-teaser.mp4"
 summary: "The 2-minute executive summary of DexForgeVLA — an open-source 28-DoF MuJoCo dexterous manipulation studio combining opposing vector fields, evolved tactile reflexes, active head gaze, 46 deformable/articulated objects, human keyframe imitation, and a pluggable VLA API kit."
@@ -23,7 +23,7 @@ deepDivePost: "./dexforgevla-deep-dive.md"
 
 > **Core Philosophy:** Use **simulation's total freedom and controllability** (omniscient 3D geometry, 28-zone touch, human keyframe teaching, instant multi-physics resets) to forge and distill policies that survive the **real world's constrained, noisy, and limited controls**.
 >
-> **TL;DR:** **[DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)** (`v1.0.0`) is an open-source **28-DoF dexterous manipulation & imitation-learning studio** (Franka Panda 7-DoF arm + Shadow Dexterous 18-DoF hand + Active 3-DOF `1280×720` head camera gimbal) built to run on a **4 GiB laptop GPU or CPU** with **zero Isaac Sim** — featuring an **easy pluggable VLA Policy API Kit (`vla_api/`)** and one-click **Windows, Linux & macOS desktop apps**.
+> **TL;DR:** **[DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)** (`v1.0.1`) is an open-source **28-DoF dexterous manipulation & imitation-learning studio** (Franka Panda 7-DoF arm + Shadow Dexterous 18-DoF hand + Active 3-DOF `1280×720` head camera gimbal) built to run on a **4 GiB laptop GPU or CPU** with **zero Isaac Sim** — featuring an **easy pluggable VLA Policy API Kit (`vla_api/`)** and one-click **Windows, Linux & macOS desktop apps**.
 >
 > *Want the full technical post-mortem with every experiment and architecture diagram? Read the [Complete Engineering Deep-Dive](./dexforgevla-deep-dive.md).*
 
@@ -95,6 +95,6 @@ python -m vla_api.cli --policy http://127.0.0.1:8000 --object soda_can --instruc
 
 ## Try It or Dive Deeper
 
-- **One-Click Desktop Apps (Windows, Linux & macOS):** [Download DexForgeVLA v1.0.0](https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0)
+- **One-Click Desktop Apps (Windows, Linux & macOS):** [Download DexForgeVLA v1.0.1](https://github.com/Anurag9689/DexForgeVLA/releases/latest)
 - **Source Code & VLA Policy API Kit:** [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)
 - **Full Technical Post-Mortem (full 49s walkthrough video, all 20 visuals, benchmark tables & failure analyses):** [Building DexForgeVLA — Complete Deep-Dive](./dexforgevla-deep-dive.md)

@@ -14,7 +14,7 @@ tags:
   - embodied-ai
   - reinforcement-learning
 repoUrl: "https://github.com/Anurag9689/DexForgeVLA"
-releaseUrl: "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0"
+releaseUrl: "https://github.com/Anurag9689/DexForgeVLA/releases/latest"
 coverImage: "./images/desktop_snap_keyframes_joints_1280x720.png"
 demoVideo: "./videos/dexforgevla-walkthrough.mp4"
 teaserVideo: "./videos/dexforgevla-teaser.mp4"
@@ -24,7 +24,7 @@ companionPost: "./dexforgevla-glance-summary.md"
 
 # Building DexForgeVLA: Teaching a 28-DoF Dexterous Robot Hand to Feel, See, and Improvise on a 4 GB Laptop GPU
 
-*Want the 2-minute overview first? Read the [Glance Summary](./dexforgevla-glance-summary.md). Want the code or one-click Windows / macOS / Linux desktop apps? Grab **[DexForgeVLA v1.0.0](https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0)** at [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA).*
+*Want the 2-minute overview first? Read the [Glance Summary](./dexforgevla-glance-summary.md). Want the code or one-click Windows / macOS / Linux desktop apps? Grab **[DexForgeVLA v1.0.1](https://github.com/Anurag9689/DexForgeVLA/releases/latest)** at [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA).*
 
 ### Watch the Interactive Studio Walkthrough (1280×720, Cursor-Highlighted)
 
@@ -387,13 +387,13 @@ Here is our concrete list of what is **not good enough yet** and what we are tac
 ### Join the Vision — Contribute to DexForgeVLA
 Whether you want to plug in your VLA via `vla_api`, add new multi-physics objects, improve cloth/articulated grasping, build a browser WASM frontend, or test sim-to-real transfer on real hardware, **we'd love your help**:
 - **Repository & Issues:** [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)
-- **Download `v1.0.0` (Windows, Linux, macOS):** [github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0](https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0)
+- **Download `v1.0.1` (Windows, Linux, macOS):** [github.com/Anurag9689/DexForgeVLA/releases/latest](https://github.com/Anurag9689/DexForgeVLA/releases/latest)
 
 ---
 
 ### Links & Resources
 - **GitHub Repository:** [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)
-- **Standalone Desktop Apps (Windows, Linux & macOS):** [DexForgeVLA v1.0.0 Release](https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0)
+- **Standalone Desktop Apps (Windows, Linux & macOS):** [DexForgeVLA Latest Release (v1.0.1)](https://github.com/Anurag9689/DexForgeVLA/releases/latest)
 - **Interactive Walkthrough Video:** [dexforgevla-walkthrough.mp4](./videos/dexforgevla-walkthrough.mp4)
 - **2-Minute Summary Version:** [DexForgeVLA at a Glance](./dexforgevla-glance-summary.md)
 - **Built with:** MuJoCo, PyTorch, MuJoCo-Warp, PySide6, HiGHS/SciPy, Open3D, MediaPipe, and an uncompromising refusal to count fake lifts.

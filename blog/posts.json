@@ -6,7 +6,7 @@
     "subtitle": "An unfiltered engineering post-mortem: from floating slabs and a failing 554M diffusion policy to opposing vector fields, evolved tactile reflexes, active head gaze, 46 deformable/articulated USDCraft objects, human N-keyframe imitation, a pluggable VLA API kit, and cross-platform desktop binaries.",
     "date": "2026-12-08",
     "readingTime": "14 min read",
-    "wordCount": 4426,
+    "wordCount": 4427,
     "author": "Anurag Pandey",
     "tags": [
       "robotics",
@@ -18,7 +18,7 @@
       "reinforcement-learning"
     ],
     "repoUrl": "https://github.com/Anurag9689/DexForgeVLA",
-    "releaseUrl": "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0",
+    "releaseUrl": "https://github.com/Anurag9689/DexForgeVLA/releases/latest",
     "coverImage": "posts/dexforgevla/images/desktop_snap_keyframes_joints_1280x720.png",
     "demoVideo": "posts/dexforgevla/videos/dexforgevla-walkthrough.mp4",
     "teaserVideo": "posts/dexforgevla/videos/dexforgevla-teaser.mp4",
@@ -49,7 +49,7 @@
       "embodied-ai"
     ],
     "repoUrl": "https://github.com/Anurag9689/DexForgeVLA",
-    "releaseUrl": "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0",
+    "releaseUrl": "https://github.com/Anurag9689/DexForgeVLA/releases/latest",
     "coverImage": "posts/dexforgevla/images/desktop_usdcraft_expanded_workbench.png",
     "demoVideo": "posts/dexforgevla/videos/dexforgevla-teaser.mp4",
     "teaserVideo": "",

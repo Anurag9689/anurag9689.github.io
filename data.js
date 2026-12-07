@@ -727,29 +727,29 @@ window.INSPECTOR_DATA = {
     id: "proj-dexgraspvla",
     code: "PROJ // 01",
     category: "3D Vision & Robotics",
-    title: "DexForgeVLA (v1.0.0) — 28-DoF Physics-Grounded Dexterous Manipulation Studio",
+    title: "DexForgeVLA (v1.0.1) — 28-DoF Physics-Grounded Dexterous Manipulation Studio",
     subtitle: "Open-Source MuJoCo Studio · 4 GB VRAM · Pluggable VLA API Kit · Windows / Linux / macOS Releases",
     timeline: "Nov 2025 – Dec 2026",
-    commits: "DexForgeVLA v1.0.0 (Open-Source Release)",
+    commits: "DexForgeVLA v1.0.1 (Open-Source Release)",
     role: "Creator & Lead Engineer",
-    metricBadge: "89.3% Tactile Pass · v1.0.0 Releases",
+    metricBadge: "89.3% Tactile Pass · v1.0.1 Releases",
     filterTag: "robotics",
-    summary: "An open-source 28-DoF robotic manipulation & imitation-learning studio (7-DoF Panda + 18-DoF Shadow Hand + 3-DOF active head gimbal) running on a 4 GB laptop GPU with zero Isaac Sim — shipped with standalone v1.0.0 GitHub Releases and full video deep-dive blogs.",
+    summary: "An open-source 28-DoF robotic manipulation & imitation-learning studio (7-DoF Panda + 18-DoF Shadow Hand + 3-DOF active head gimbal) running on a 4 GB laptop GPU with zero Isaac Sim — shipped with standalone v1.0.1 GitHub Releases and full video deep-dive blogs.",
     problem: "Most dexterous VLA research assumes H100 clusters and proprietary simulators. DexForgeVLA uses simulation's full controllability to forge tactile, geometry-grounded policies that survive constrained real-world controls.",
     pipeline: [
       { step: "01", name: "28-DoF Multi-Physics", desc: "46 pure-Python USDCraft rigid, cloth, soft & hinged assets" },
       { step: "02", name: "Vector-Field + EGGROLL", desc: "Opposing wrap fields + 879 KB 8 Hz tactile reflex (89.3%)" },
       { step: "03", name: "Human N-Keyframes", desc: "25-DoF FK↔IK, eigengrasps & cross-object imitation" },
-      { step: "04", name: "vla_api + Releases", desc: "Pluggable SDK/HTTP server & Win/Linux/macOS v1.0.0 apps" }
+      { step: "04", name: "vla_api + Releases", desc: "Pluggable SDK/HTTP server & Win/Linux/macOS v1.0.1 apps" }
     ],
     deepDive: [
       {
-        title: "v1.0.0 GitHub Releases & Full Technical Write-Ups",
-        detail: "Published standalone Windows, Linux, and macOS binaries under GitHub Releases (`v1.0.0`). For the full 11-phase engineering post-mortem, architecture Mermaid diagram, 20 screenshots, and cursor-highlighted walkthrough videos, read the linked **Deep-Dive Blog** or **2-Min Glance Summary**."
+        title: "v1.0.1 GitHub Releases & Full Technical Write-Ups",
+        detail: "Published unified standalone Windows (x64), Linux (x64), and macOS (arm64) binaries under GitHub Releases (`v1.0.1`). For the full 11-phase engineering post-mortem, architecture Mermaid diagram, 20 screenshots, and cursor-highlighted walkthrough videos, read the linked **Deep-Dive Blog** or **2-Min Glance Summary**."
       },
       {
-        title: "Honest v1.0.0 Status & Future Goals",
-        detail: "`v1.0.0` is an active early release welcoming contributors. Roadmap priorities: scaling `TinyTactVLA v2` (28-DoF) across all 46 USDCraft assets, improving deformable `flex_cloth` (45.5%) & `articulated` (40.0%) reliability, community adapters for OpenVLA/Octo/π0/SmolVLA, a zero-install `mujoco_wasm` browser studio, and sim-to-real hardware bridges."
+        title: "Honest Early-Release Status & Future Goals",
+        detail: "`v1.0.1` is an active early release welcoming contributors. Roadmap priorities: scaling `TinyTactVLA v2` (28-DoF) across all 46 USDCraft assets, improving deformable `flex_cloth` (45.5%) & `articulated` (40.0%) reliability, community adapters for OpenVLA/Octo/π0/SmolVLA, a zero-install `mujoco_wasm` browser studio, and sim-to-real hardware bridges."
       }
     ],
     benchmarks: [
@@ -761,7 +761,7 @@ window.INSPECTOR_DATA = {
     links: [
       { label: "Deep-Dive Blog + 49s Video", url: "blog/post.html?slug=dexforgevla-deep-dive" },
       { label: "2-Min Glance + Teaser", url: "blog/post.html?slug=dexforgevla-glance-summary" },
-      { label: "Releases v1.0.0", url: "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0" },
+      { label: "Releases v1.0.1", url: "https://github.com/Anurag9689/DexForgeVLA/releases/latest" },
       { label: "GitHub Repo", url: "https://github.com/Anurag9689/DexForgeVLA" }
     ]
   },

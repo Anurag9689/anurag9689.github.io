@@ -475,7 +475,7 @@
         <div class="article-meta">
           <span>By <strong>${esc(post.author || "Anurag Pandey")}</strong></span>
           ${post.repoUrl ? `<span>·</span><a href="${esc(post.repoUrl)}" target="_blank" rel="noopener">Source Repository ↗</a>` : ""}
-          ${post.releaseUrl ? `<span>·</span><a href="${esc(post.releaseUrl)}" target="_blank" rel="noopener">Release v1.0.0 ↗</a>` : ""}
+          ${post.releaseUrl ? `<span>·</span><a href="${esc(post.releaseUrl)}" target="_blank" rel="noopener">Latest Release ↗</a>` : ""}
           ${post.mdPath ? `<span>·</span><a href="${esc(post.mdPath)}" target="_blank">Raw Markdown ↗</a>` : ""}
         </div>
         <div class="post-tags">${tagsHtml}</div>
