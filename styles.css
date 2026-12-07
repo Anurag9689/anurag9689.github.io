@@ -159,6 +159,54 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
+.section-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+.section-head-row h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.section-more {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.blog-home-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.blog-home-row:last-child {
+  border-bottom: none;
+}
+
+.blog-home-title {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+
+.blog-home-title:hover {
+  color: var(--accent);
+}
+
+.blog-summary-badge {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #047857;
+  background: #ecfdf5;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
 /* Experience */
 .exp-block {
   margin-bottom: 26px;

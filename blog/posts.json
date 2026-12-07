@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "dexforgevla-deep-dive",
+    "title": "Building DexForgeVLA: Teaching a 28-DoF Dexterous Robot Hand to Feel, See, and Improvise on a 4 GB Laptop GPU",
+    "subtitle": "An unfiltered engineering post-mortem: from floating slabs and a failing 554M diffusion policy to opposing vector fields, evolved tactile reflexes, active head gaze, 46 deformable/articulated USDCraft objects, human N-keyframe imitation, a pluggable VLA API kit, and cross-platform desktop binaries.",
+    "date": "2026-12-08",
+    "readingTime": "14 min read",
+    "wordCount": 3893,
+    "author": "Anurag Pandey",
+    "tags": [
+      "robotics",
+      "dexterous-manipulation",
+      "mujoco",
+      "vision-language-action",
+      "tactile-sensing",
+      "embodied-ai",
+      "reinforcement-learning"
+    ],
+    "repoUrl": "https://github.com/Anurag9689/DexForgeVLA",
+    "coverImage": "posts/dexforgevla/images/desktop_snap_keyframes_joints_1280x720.png",
+    "summary": "How we built DexForgeVLA — an open-source 28-DoF physics-grounded dexterous manipulation studio with opposing vector-field graspability, evolved NVIDIA EGGROLL tactile reflexes, 3-DOF active head gaze, 46 pure-Python USDCraft multi-physics assets, cross-object human keyframe imitation, and a pluggable VLA Policy API Kit — on a single 4 GiB RTX 3050 laptop.",
+    "baseDir": "posts/dexforgevla",
+    "mdPath": "posts/dexforgevla/dexforgevla-deep-dive.md",
+    "companionSlug": "dexforgevla-glance-summary",
+    "companionType": "summary",
+    "kind": "deep-dive"
+  },
+  {
+    "slug": "dexforgevla-glance-summary",
+    "title": "DexForgeVLA at a Glance: A 28-DoF Physics-Grounded Dexterous Manipulation Studio on a 4 GB GPU",
+    "subtitle": "A 2-minute visual overview of what we built, what broke, what actually worked, and how to plug your own VLA model into DexForgeVLA.",
+    "date": "2026-12-08",
+    "readingTime": "2 min read",
+    "wordCount": 682,
+    "author": "Anurag Pandey",
+    "tags": [
+      "robotics",
+      "dexterous-manipulation",
+      "mujoco",
+      "vision-language-action",
+      "embodied-ai"
+    ],
+    "repoUrl": "https://github.com/Anurag9689/DexForgeVLA",
+    "coverImage": "posts/dexforgevla/images/desktop_usdcraft_expanded_workbench.png",
+    "summary": "The 2-minute executive summary of DexForgeVLA — an open-source 28-DoF MuJoCo dexterous manipulation studio combining opposing vector fields, evolved tactile reflexes, active head gaze, 46 deformable/articulated objects, human keyframe imitation, and a pluggable VLA API kit.",
+    "baseDir": "posts/dexforgevla",
+    "mdPath": "posts/dexforgevla/dexforgevla-glance-summary.md",
+    "companionSlug": "dexforgevla-deep-dive",
+    "companionType": "deep-dive",
+    "kind": "summary"
+  }
+]

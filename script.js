@@ -3,6 +3,7 @@
 
   const SYSTEMS = window.INSPECTOR_DATA || {};
   const SKILL_NODES = window.SKILL_NODES || [];
+  const BLOG_POSTS = window.BLOG_POSTS || [];
 
   function esc(str) {
     if (!str) return "";
@@ -289,8 +290,45 @@
       .join("");
   }
 
+  function renderBlogSection() {
+    const container = document.getElementById("blog-home-list");
+    if (!container) return;
+    if (!BLOG_POSTS.length) {
+      container.innerHTML = `<p style="color:#6b7280;font-size:14px;">No posts published yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = BLOG_POSTS.slice(0, 5)
+      .map((post) => {
+        const href = "blog/post.html?slug=" + encodeURIComponent(post.slug);
+        const badgeCls = post.kind === "summary" ? "blog-summary-badge" : "proj-badge";
+        const kindTag = post.readingTime || (post.kind === "summary" ? "2 min read" : "Deep-dive");
+        const repoLink = post.repoUrl
+          ? `<a href="${esc(post.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
+          : "";
+        return `
+          <div class="blog-home-row">
+            <div class="proj-title-line">
+              <a href="${href}" class="blog-home-title">${esc(post.title)}</a>
+              <span class="${badgeCls}">${esc(kindTag)}</span>
+              <span class="proj-year">${esc(post.date)}</span>
+            </div>
+            <p class="proj-desc">${esc(post.summary || post.subtitle)}</p>
+            <div class="proj-meta-line">
+              <a href="${href}">Read post →</a>
+              ${repoLink ? `<span>·</span>${repoLink}` : ""}
+              <span>·</span>
+              <span>${(post.tags || []).slice(0, 4).map(esc).join(" · ")}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderExperience();
+    renderBlogSection();
     renderProjects();
     renderSkills();
     renderEducation();
