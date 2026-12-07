@@ -298,7 +298,7 @@
         <div><strong>Languages:</strong> Python, C++, JavaScript/TypeScript, Java, Go, Dart</div>
         <div><strong>AI &amp; 3D Vision:</strong> PyTorch, Open3D, OpenCV, MuJoCo</div>
         <div><strong>Worked with:</strong> FoundationPose, SAM 2/3, DINOv2, ViT</div>
-        <div><strong>Backend &amp; Cloud:</strong> FastAPI, Flask, Django/DRF, React, Flutter, WebRTC, PostgreSQL, Redis, AWS (EC2, S3), Docker, Nginx, Linux</div>
+        <div><strong>Backend &amp; Cloud:</strong> FastAPI, Flask, Django/DRF, Go WebSockets, React, Flutter, WebRTC, PostgreSQL, Redis, AWS (EC2, S3), GCP (VM, Buckets), Docker, Nginx, Linux</div>
       </div>
     </section>
 
@@ -324,10 +324,10 @@
           <span>Jun 2024 – Dec 2025</span>
         </div>
         <ul class="bullets">
-          <li>Led development of core 3D vision (<code>vision-301</code>), cloud/edge backend (<code>api-103</code>), and 6D pose estimation (<code>vision-106</code>) deployed across 5 industrial robotic welding sites.</li>
+          <li>Led development of core 3D vision (<code>vision-301</code>), cloud/edge backend (<code>api-103</code>), and 6D pose estimation (<code>vision-106</code>) deployed across 4 industrial robotic welding sites.</li>
           <li>Built a closed-loop <strong>Vision-Tactile 6D Pose Calibration</strong> pipeline combining RealSense RGB-D, FoundationPose, Kabsch/SVD plane fitting, and sub-pixel STag fiducial PnP drift compensation, <strong>cutting seam error by 85–90% (4.5mm → 0.3mm)</strong> in 18–22s.</li>
-          <li>Engineered a coarse-touch alignment and analytical IK follower tightening probe search windows to 12 mm, <strong>cutting calibration cycle time by 79% (282s → 58s)</strong>.</li>
-          <li>Architected <code>api-103</code> with batched 64-ray J6 hemisphere raycasting, optimized FoundationPose &amp; SAM 3 microservices for <strong>4 GB VRAM / Jetson Orin NX</strong> (<strong>25×</strong> mask compression), and built the <code>obj_maker</code> Gemini CAD/STEP compiler.</li>
+          <li>Built JSON-configured path planning and tactile manual path alignment using pluggable <strong>Solvers</strong> (N-way 3D plane/2D line intersection) and <strong>Modifiers</strong> (arc-length seam shift) with near-weld close-touch probing, <strong>cutting calibration cycle time from ~282s to ~90–100s</strong>.</li>
+          <li>Architected and made locally deployable <code>api-103</code> (backend for Terafac's PNC platform), optimized <strong>FoundationPose</strong> to run on <strong>Jetson Orin NX</strong>, and built a parametric 3D <strong>Object Generator</strong> (<a href="https://obj-generator.vercel.app/" target="_blank"><code>obj-generator.vercel.app</code></a>) to synthesize random weldable assemblies.</li>
         </ul>
       </div>
 

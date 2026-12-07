@@ -75,7 +75,7 @@
      \textbf{Languages}{: Python, C++, JavaScript/TypeScript, Java, Go, Dart} \\
      \textbf{AI \& 3D Vision}{: PyTorch, Open3D, OpenCV, MuJoCo} \\
      \textbf{Worked with}{: FoundationPose, SAM 2/3, DINOv2, ViT} \\
-     \textbf{Backend \& Cloud}{: FastAPI, Flask, Django/DRF, React, Flutter, WebRTC, PostgreSQL, Redis, AWS (EC2, S3), Docker, Nginx, Linux}
+     \textbf{Backend \& Cloud}{: FastAPI, Flask, Django/DRF, Go WebSockets, React, Flutter, WebRTC, PostgreSQL, Redis, AWS (EC2, S3), GCP (VM, Buckets), Docker, Nginx, Linux}
     }}
  \end{itemize}
 \vspace{-6pt}
@@ -90,10 +90,10 @@
       {AI/ML \& Vision Intern}{Jan 2026 -- Jul 2026}
       {AI/ML \& Vision Engineer (Contract)}{Jun 2024 -- Dec 2025}
       \resumeItemListStart
-        \resumeItem{Led development of core 3D vision (\texttt{vision-301}), cloud/edge backend (\texttt{api-103}), and 6D pose estimation (\texttt{vision-106}) deployed across 5 industrial robotic welding sites.}
+        \resumeItem{Led development of core 3D vision (\texttt{vision-301}), cloud/edge backend (\texttt{api-103}), and 6D pose estimation (\texttt{vision-106}) deployed across 4 industrial robotic welding sites.}
         \resumeItem{Built a closed-loop \textbf{Vision-Tactile 6D Pose Calibration} pipeline combining RealSense RGB-D, FoundationPose, Kabsch/SVD plane fitting, and sub-pixel STag fiducial PnP drift compensation, \textbf{cutting seam error by 85--90\% (4.5mm $\to$ 0.3mm)} in 18--22s.}
-        \resumeItem{Engineered a coarse-touch alignment and analytical IK follower tightening probe search windows to 12 mm, \textbf{cutting calibration cycle time by 79\% (282s $\to$ 58s)}.}
-        \resumeItem{Architected \texttt{api-103} with batched 64-ray J6 hemisphere raycasting, optimized FoundationPose \& SAM 3 microservices for \textbf{4 GB VRAM / Jetson Orin NX} (\textbf{25$\times$} mask compression), and built the \texttt{obj\_maker} Gemini CAD/STEP compiler.}
+        \resumeItem{Built JSON-configured path planning and tactile manual path alignment using pluggable \textbf{Solvers} (N-way 3D plane/2D line intersection) and \textbf{Modifiers} (arc-length seam shift) with near-weld close-touch probing, \textbf{cutting calibration cycle time from \textasciitilde282s to \textasciitilde90--100s}.}
+        \resumeItem{Architected and made locally deployable \texttt{api-103} (backend for Terafac's PNC platform), optimized \textbf{FoundationPose} to run on \textbf{Jetson Orin NX}, and built a parametric 3D \textbf{Object Generator} (\href{https://obj-generator.vercel.app/}{\texttt{obj-generator.vercel.app}}) to synthesize random weldable assemblies.}
       \resumeItemListEnd
 
     \resumeSubheading
