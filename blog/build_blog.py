@@ -13,17 +13,31 @@ Generates:
 """
 
 import json
-import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 BLOG_DIR = Path(__file__).resolve().parent
 POSTS_ROOT = BLOG_DIR / "posts"
 
 
+def parse_inline_list(val: str):
+    """Parse YAML inline array like ["a", "b"] or [a, b]."""
+    try:
+        parsed = json.loads(val)
+        if isinstance(parsed, list):
+            return [str(x).strip() for x in parsed]
+    except Exception:
+        pass
+    inner = val.strip()[1:-1].strip()
+    if not inner:
+        return []
+    return [item.strip().strip('"').strip("'") for item in inner.split(",") if item.strip()]
+
+
 def parse_frontmatter(raw_text: str):
-    """Parse simple YAML frontmatter (scalars + dash lists) without external deps."""
+    """Parse YAML frontmatter (scalars, ints, bools, inline arrays, dash lists)."""
     match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n?", raw_text, re.DOTALL)
     if not match:
         return {}, raw_text
@@ -51,12 +65,16 @@ def parse_frontmatter(raw_text: str):
                 current_list_key = key
             else:
                 current_list_key = None
-                if (val.startswith('"') and val.endswith('"')) or (
+                if val.startswith("[") and val.endswith("]"):
+                    val = parse_inline_list(val)
+                elif (val.startswith('"') and val.endswith('"')) or (
                     val.startswith("'") and val.endswith("'")
                 ):
                     val = val[1:-1]
                 elif val.lower() in ("true", "false"):
                     val = val.lower() == "true"
+                elif re.fullmatch(r"-?\d+", val):
+                    val = int(val)
                 meta[key] = val
 
     return meta, body
@@ -117,28 +135,42 @@ def build():
             else ("deep-dive" if meta.get("deepDivePost") else "")
         )
 
-        # Estimate reading time if absent
         word_count = len(re.findall(r"\S+", body))
         reading_time = meta.get("readingTime") or f"{max(1, round(word_count / 230))} min read"
+        series = meta.get("series", "")
+        part = meta.get("part") if isinstance(meta.get("part"), int) else None
+
+        if series:
+            kind = "series"
+        elif meta.get("deepDivePost"):
+            kind = "summary"
+        else:
+            kind = "deep-dive"
+
+        summary = meta.get("summary") or meta.get("description") or ""
 
         posts.append(
             {
                 "slug": slug,
+                "fileName": md_path.name,
                 "title": meta.get("title", slug),
                 "subtitle": meta.get("subtitle", ""),
-                "date": meta.get("date", ""),
+                "date": str(meta.get("date", "")),
                 "readingTime": reading_time,
                 "wordCount": word_count,
                 "author": meta.get("author", "Anurag Pandey"),
                 "tags": meta.get("tags", []),
                 "repoUrl": meta.get("repoUrl", ""),
                 "coverImage": cover_rel,
-                "summary": meta.get("summary", ""),
+                "summary": summary,
                 "baseDir": base_dir_rel,
                 "mdPath": md_rel,
+                "series": series,
+                "part": part,
+                "seriesTotal": 0,
                 "companionSlug": extract_slug_from_md_ref(companion_ref),
                 "companionType": companion_type,
-                "kind": "summary" if meta.get("deepDivePost") else "deep-dive",
+                "kind": kind,
                 "body": body.strip(),
             }
         )
@@ -149,19 +181,39 @@ def build():
             print(f"  - {md_rel}: {ref}", file=sys.stderr)
         sys.exit(1)
 
-    # Sort newest first; for identical dates put deep-dive ahead of glance summary
-    posts.sort(
-        key=lambda p: (p["date"], 1 if p["kind"] == "deep-dive" else 0, p["slug"]),
-        reverse=True,
-    )
+    # Populate seriesTotal for multi-part series
+    series_counts = Counter(p["series"] for p in posts if p["series"])
+    for p in posts:
+        if p["series"]:
+            p["seriesTotal"] = series_counts[p["series"]]
 
-    # Write lightweight metadata manifest (without full markdown body)
+    # Sort: newest date first; non-series deep-dive/summary first, then series in ascending part order (Part 1 -> 6)
+    def sort_key(p):
+        date_key = p["date"] or "0000-00-00"
+        # Group non-series ahead of series on identical date; inside series sort part ascending
+        if p["series"]:
+            return (date_key, 0, p["series"], p["part"] if p["part"] is not None else 999)
+        kind_rank = 2 if p["kind"] == "deep-dive" else 1
+        return (date_key, kind_rank, p["slug"], 0)
+
+    # Sort date descending while preserving part ascending inside each series
+    unique_dates = sorted({p["date"] for p in posts}, reverse=True)
+    ordered = []
+    for dt in unique_dates:
+        day_posts = [p for p in posts if p["date"] == dt]
+        standalone = [p for p in day_posts if not p["series"]]
+        standalone.sort(key=lambda p: (0 if p["kind"] == "deep-dive" else 1, p["slug"]))
+        series_posts = [p for p in day_posts if p["series"]]
+        series_posts.sort(key=lambda p: (p["series"], p["part"] if p["part"] is not None else 999))
+        ordered.extend(standalone)
+        ordered.extend(series_posts)
+    posts = ordered
+
     manifest = [{k: v for k, v in p.items() if k != "body"} for p in posts]
     (BLOG_DIR / "posts.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # Write full browser bundle for zero-latency + file:// compatibility
     js_payload = (
         "// Auto-generated by blog/build_blog.py — do not edit manually.\n"
         f"window.BLOG_POSTS = {json.dumps(manifest, indent=2, ensure_ascii=False)};\n"
@@ -173,7 +225,8 @@ def build():
 
     print(f"Built {len(posts)} blog posts with 0 broken images:")
     for p in posts:
-        print(f"  - {p['slug']} ({p['date']}, {p['readingTime']}, {p['wordCount']} words)")
+        extra = f" [Part {p['part']}/{p['seriesTotal']} — {p['series']}]" if p["series"] else ""
+        print(f"  - {p['slug']} ({p['date']}, {p['readingTime']}, {p['wordCount']} words){extra}")
 
 
 if __name__ == "__main__":

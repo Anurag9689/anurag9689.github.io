@@ -41,16 +41,50 @@
     return baseDir ? baseDir + "/" + clean : clean;
   }
 
-  function resolvePostLink(href, baseDir) {
+  function resolvePostLink(href, post) {
     if (!href) return "";
     if (/^(https?:|mailto:|#)/i.test(href)) return href;
     const mdMatch = href.match(/([^/]+)\.md(#.*)?$/i);
     if (mdMatch) {
-      const targetSlug = mdMatch[1];
+      const targetFile = mdMatch[1] + ".md";
+      const stem = mdMatch[1];
       const hash = mdMatch[2] || "";
-      return "post.html?slug=" + encodeURIComponent(targetSlug) + hash;
+      if (targetFile.toLowerCase() === "readme.md") {
+        return post && post.series
+          ? "index.html?series=" + encodeURIComponent(post.series)
+          : "index.html";
+      }
+      // Match by exact filename in same folder first, then anywhere, then by slug
+      const matched =
+        POSTS.find(
+          (p) =>
+            post &&
+            p.baseDir === post.baseDir &&
+            p.fileName &&
+            p.fileName.toLowerCase() === targetFile.toLowerCase()
+        ) ||
+        POSTS.find(
+          (p) => p.fileName && p.fileName.toLowerCase() === targetFile.toLowerCase()
+        ) ||
+        POSTS.find((p) => p.slug === stem);
+
+      const resolvedSlug = matched ? matched.slug : stem;
+      return "post.html?slug=" + encodeURIComponent(resolvedSlug) + hash;
     }
-    return resolveRelativePath(baseDir, href);
+    return resolveRelativePath(post ? post.baseDir : "", href);
+  }
+
+  function getBadgeInfo(post) {
+    if (post.series && post.part) {
+      return {
+        label: `Part ${post.part}/${post.seriesTotal || "?"} · ${post.series}`,
+        cls: "kind-pill series-pill",
+      };
+    }
+    if (post.kind === "summary") {
+      return { label: "2-min Glance Summary", cls: "kind-pill summary-pill" };
+    }
+    return { label: "Engineering Deep-Dive", cls: "kind-pill" };
   }
 
   // --------------------------------------------------------------------------
@@ -62,8 +96,15 @@
     const searchEl = document.getElementById("blog-search");
     if (!listEl) return;
 
-    let activeTag = "all";
+    const params = new URLSearchParams(window.location.search);
+    const initialSeries = params.get("series") || "";
+
+    let activeFilter = initialSeries ? "series:" + initialSeries : "all";
     let query = "";
+
+    const seriesNames = Array.from(
+      new Set(POSTS.map((p) => p.series).filter(Boolean))
+    );
 
     const tagCounts = {};
     POSTS.forEach((p) => {
@@ -72,25 +113,31 @@
       });
     });
 
-    const topTags = Object.keys(tagCounts).sort(
-      (a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b)
-    );
+    const topTags = Object.keys(tagCounts)
+      .sort((a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b))
+      .slice(0, 10);
 
     if (tagsEl) {
-      tagsEl.innerHTML = [
-        `<button type="button" class="tag-btn active" data-tag="all">All (${POSTS.length})</button>`,
-        ...topTags.map(
-          (t) =>
-            `<button type="button" class="tag-btn" data-tag="${esc(t)}">#${esc(t)}</button>`
-        ),
-      ].join("");
+      const buttons = [
+        `<button type="button" class="tag-btn ${activeFilter === "all" ? "active" : ""}" data-filter="all">All (${POSTS.length})</button>`,
+        ...seriesNames.map((s) => {
+          const count = POSTS.filter((p) => p.series === s).length;
+          const val = "series:" + s;
+          return `<button type="button" class="tag-btn ${activeFilter === val ? "active" : ""}" data-filter="${esc(val)}">${esc(s)} (${count})</button>`;
+        }),
+        ...topTags.map((t) => {
+          const val = "tag:" + t;
+          return `<button type="button" class="tag-btn ${activeFilter === val ? "active" : ""}" data-filter="${esc(val)}">#${esc(t)}</button>`;
+        }),
+      ];
+      tagsEl.innerHTML = buttons.join("");
 
       tagsEl.addEventListener("click", (e) => {
         const btn = e.target.closest(".tag-btn");
         if (!btn) return;
         tagsEl.querySelectorAll(".tag-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeTag = btn.dataset.tag || "all";
+        activeFilter = btn.dataset.filter || "all";
         renderList();
       });
     }
@@ -104,10 +151,13 @@
 
     function renderList() {
       const filtered = POSTS.filter((p) => {
-        const tagOk = activeTag === "all" || (p.tags || []).includes(activeTag);
-        if (!tagOk) return false;
+        if (activeFilter.startsWith("series:")) {
+          if (p.series !== activeFilter.slice(7)) return false;
+        } else if (activeFilter.startsWith("tag:")) {
+          if (!(p.tags || []).includes(activeFilter.slice(4))) return false;
+        }
         if (!query) return true;
-        const hay = [p.title, p.subtitle, p.summary, (p.tags || []).join(" ")]
+        const hay = [p.title, p.subtitle, p.summary, p.series, (p.tags || []).join(" ")]
           .join(" ")
           .toLowerCase();
         return hay.includes(query);
@@ -121,10 +171,7 @@
       listEl.innerHTML = filtered
         .map((p) => {
           const url = "post.html?slug=" + encodeURIComponent(p.slug);
-          const kindLabel =
-            p.kind === "summary" ? "2-min Glance Summary" : "Engineering Deep-Dive";
-          const pillCls =
-            p.kind === "summary" ? "kind-pill summary-pill" : "kind-pill";
+          const badge = getBadgeInfo(p);
           const tagsHtml = (p.tags || [])
             .map((t) => `<span class="post-tag">${esc(t)}</span>`)
             .join("");
@@ -139,7 +186,7 @@
             <article class="post-card ${p.coverImage ? "" : "no-thumb"}">
               <div>
                 <div class="post-meta-top">
-                  <span class="${pillCls}">${kindLabel}</span>
+                  <span class="${badge.cls}">${esc(badge.label)}</span>
                   <span>${esc(formatDate(p.date))}</span>
                   <span>·</span>
                   <span>${esc(p.readingTime)}</span>
@@ -239,7 +286,6 @@
     if (metaDesc && post.summary) metaDesc.setAttribute("content", post.summary);
 
     let mdBody = await loadPostBody(post);
-    // Strip leading H1 if duplicated by frontmatter title
     mdBody = mdBody.replace(/^#\s+[^\n]+\r?\n+/, "");
 
     const companion = post.companionSlug
@@ -263,15 +309,66 @@
          </div>`
       : "";
 
-    const kindLabel =
-      post.kind === "summary" ? "2-min Glance Summary" : "Engineering Deep-Dive";
-    const pillCls =
-      post.kind === "summary" ? "kind-pill summary-pill" : "kind-pill";
+    // Series navigation (for multi-part guides like Quizzer)
+    let seriesBoxHtml = "";
+    let seriesPagerHtml = "";
+    if (post.series) {
+      const seriesPosts = POSTS.filter((p) => p.series === post.series).sort(
+        (a, b) => (a.part || 0) - (b.part || 0)
+      );
+      const curIdx = seriesPosts.findIndex((p) => p.slug === post.slug);
+      const prevPost = curIdx > 0 ? seriesPosts[curIdx - 1] : null;
+      const nextPost = curIdx >= 0 && curIdx < seriesPosts.length - 1 ? seriesPosts[curIdx + 1] : null;
+
+      seriesBoxHtml = `
+        <details class="series-box">
+          <summary>Series: ${esc(post.series)} — Part ${post.part || curIdx + 1} of ${seriesPosts.length}</summary>
+          <ul class="series-list">
+            ${seriesPosts
+              .map((sp) => {
+                const isCur = sp.slug === post.slug;
+                const label = `Part ${sp.part}: ${sp.title}`;
+                return isCur
+                  ? `<li class="current-part">→ ${esc(label)} (Reading now)</li>`
+                  : `<li><a href="post.html?slug=${encodeURIComponent(sp.slug)}">${esc(label)}</a> <span style="color:#6b7280;">(${esc(sp.readingTime)})</span></li>`;
+              })
+              .join("")}
+          </ul>
+        </details>
+      `;
+
+      if (prevPost || nextPost) {
+        seriesPagerHtml = `
+          <nav class="series-pager" aria-label="Series navigation">
+            ${
+              prevPost
+                ? `<a class="pager-link prev" href="post.html?slug=${encodeURIComponent(prevPost.slug)}">
+                     <span class="pager-label">← Previous (Part ${prevPost.part})</span>
+                     <span class="pager-title">${esc(prevPost.title)}</span>
+                   </a>`
+                : `<div></div>`
+            }
+            ${
+              nextPost
+                ? `<a class="pager-link next" href="post.html?slug=${encodeURIComponent(nextPost.slug)}">
+                     <span class="pager-label">Next (Part ${nextPost.part}) →</span>
+                     <span class="pager-title">${esc(nextPost.title)}</span>
+                   </a>`
+                : `<a class="pager-link next" href="index.html?series=${encodeURIComponent(post.series)}">
+                     <span class="pager-label">End of Series</span>
+                     <span class="pager-title">Browse all ${seriesPosts.length} parts →</span>
+                   </a>`
+            }
+          </nav>
+        `;
+      }
+    }
+
+    const badge = getBadgeInfo(post);
     const tagsHtml = (post.tags || [])
       .map((t) => `<span class="post-tag">${esc(t)}</span>`)
       .join("");
 
-    // Render Markdown with custom renderer for images, links, mermaid, tables, headings
     const tocItems = [];
     const renderer = new marked.Renderer();
 
@@ -308,7 +405,7 @@
     };
 
     renderer.link = function (href, title, text) {
-      const resolved = resolvePostLink(href, post.baseDir);
+      const resolved = resolvePostLink(href, post);
       const isExternal = /^https?:\/\//i.test(resolved);
       const attrs = isExternal ? ' target="_blank" rel="noopener"' : "";
       const titleAttr = title ? ` title="${esc(title)}"` : "";
@@ -325,7 +422,7 @@
       renderer,
     });
 
-    // Protect LaTeX math spans from Markdown parsing (underscores, asterisks, backslashes)
+    // Protect LaTeX math spans from Markdown parsing
     const mathTokens = [];
     const protectedMd = mdBody
       .replace(/(```[\s\S]*?```|`[^`\n]+`)/g, (m) => {
@@ -362,7 +459,7 @@
     root.innerHTML = `
       <header class="article-header">
         <div class="post-meta-top">
-          <span class="${pillCls}">${kindLabel}</span>
+          <span class="${badge.cls}">${esc(badge.label)}</span>
           <span>${esc(formatDate(post.date))}</span>
           <span>·</span>
           <span>${esc(post.readingTime)}</span>
@@ -377,13 +474,14 @@
         </div>
         <div class="post-tags">${tagsHtml}</div>
       </header>
+      ${seriesBoxHtml}
       ${companionHtml}
       ${tocHtml}
       <div class="prose" id="prose-body">${htmlBody}</div>
+      ${seriesPagerHtml}
       ${companionHtml ? `<div style="margin-top:36px;">${companionHtml}</div>` : ""}
     `;
 
-    // Wrap standalone paragraph images into semantic <figure> with alt captions
     const prose = document.getElementById("prose-body");
     if (prose) {
       prose.querySelectorAll("p").forEach((p) => {
@@ -405,7 +503,6 @@
         }
       });
 
-      // Wire Copy buttons on code blocks
       prose.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const codeEl = btn.parentElement.querySelector("code");
@@ -417,7 +514,6 @@
         });
       });
 
-      // Render LaTeX math via KaTeX across article + TOC
       if (typeof renderMathInElement === "function") {
         renderMathInElement(root, {
           delimiters: [
@@ -429,7 +525,6 @@
         });
       }
 
-      // Render Mermaid diagrams
       if (typeof mermaid !== "undefined") {
         mermaid.initialize({
           startOnLoad: false,

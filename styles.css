@@ -207,6 +207,15 @@ h2 {
   border-radius: 3px;
 }
 
+.blog-series-badge {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #6d28d9;
+  background: #f5f3ff;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
 /* Experience */
 .exp-block {
   margin-bottom: 26px;

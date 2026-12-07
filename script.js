@@ -298,32 +298,70 @@
       return;
     }
 
-    container.innerHTML = BLOG_POSTS.slice(0, 5)
-      .map((post) => {
-        const href = "blog/post.html?slug=" + encodeURIComponent(post.slug);
-        const badgeCls = post.kind === "summary" ? "blog-summary-badge" : "proj-badge";
-        const kindTag = post.readingTime || (post.kind === "summary" ? "2 min read" : "Deep-dive");
-        const repoLink = post.repoUrl
-          ? `<a href="${esc(post.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
-          : "";
-        return `
+    const rows = [];
+    const seenSeries = new Set();
+
+    BLOG_POSTS.forEach((post) => {
+      if (post.series) {
+        if (seenSeries.has(post.series)) return;
+        seenSeries.add(post.series);
+        const parts = BLOG_POSTS.filter((p) => p.series === post.series).sort(
+          (a, b) => (a.part || 0) - (b.part || 0)
+        );
+        const firstHref = "blog/post.html?slug=" + encodeURIComponent(parts[0].slug);
+        const seriesIndexHref = "blog/index.html?series=" + encodeURIComponent(post.series);
+        const partLinks = parts
+          .map(
+            (pt) =>
+              `<a href="blog/post.html?slug=${encodeURIComponent(pt.slug)}" title="${esc(pt.title)}">Part ${pt.part}</a>`
+          )
+          .join(" · ");
+
+        rows.push(`
           <div class="blog-home-row">
             <div class="proj-title-line">
-              <a href="${href}" class="blog-home-title">${esc(post.title)}</a>
-              <span class="${badgeCls}">${esc(kindTag)}</span>
+              <a href="${firstHref}" class="blog-home-title">${esc(post.series)}</a>
+              <span class="blog-series-badge">${parts.length}-Part Series</span>
               <span class="proj-year">${esc(post.date)}</span>
             </div>
-            <p class="proj-desc">${esc(post.summary || post.subtitle)}</p>
+            <p class="proj-desc">${esc(parts[0].summary || parts[0].subtitle)}</p>
             <div class="proj-meta-line">
-              <a href="${href}">Read post →</a>
-              ${repoLink ? `<span>·</span>${repoLink}` : ""}
+              <a href="${firstHref}">Start Part 1 →</a>
               <span>·</span>
-              <span>${(post.tags || []).slice(0, 4).map(esc).join(" · ")}</span>
+              <span>${partLinks}</span>
+              <span>·</span>
+              <a href="${seriesIndexHref}">Series index</a>
             </div>
           </div>
-        `;
-      })
-      .join("");
+        `);
+        return;
+      }
+
+      const href = "blog/post.html?slug=" + encodeURIComponent(post.slug);
+      const badgeCls = post.kind === "summary" ? "blog-summary-badge" : "proj-badge";
+      const kindTag = post.readingTime || (post.kind === "summary" ? "2 min read" : "Deep-dive");
+      const repoLink = post.repoUrl
+        ? `<a href="${esc(post.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
+        : "";
+      rows.push(`
+        <div class="blog-home-row">
+          <div class="proj-title-line">
+            <a href="${href}" class="blog-home-title">${esc(post.title)}</a>
+            <span class="${badgeCls}">${esc(kindTag)}</span>
+            <span class="proj-year">${esc(post.date)}</span>
+          </div>
+          <p class="proj-desc">${esc(post.summary || post.subtitle)}</p>
+          <div class="proj-meta-line">
+            <a href="${href}">Read post →</a>
+            ${repoLink ? `<span>·</span>${repoLink}` : ""}
+            <span>·</span>
+            <span>${(post.tags || []).slice(0, 4).map(esc).join(" · ")}</span>
+          </div>
+        </div>
+      `);
+    });
+
+    container.innerHTML = rows.join("");
   }
 
   document.addEventListener("DOMContentLoaded", () => {
