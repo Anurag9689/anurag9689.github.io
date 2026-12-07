@@ -12,18 +12,27 @@ tags:
   - vision-language-action
   - embodied-ai
 repoUrl: "https://github.com/Anurag9689/DexForgeVLA"
+releaseUrl: "https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0"
 coverImage: "./images/desktop_usdcraft_expanded_workbench.png"
+demoVideo: "./videos/dexforgevla-teaser.mp4"
 summary: "The 2-minute executive summary of DexForgeVLA — an open-source 28-DoF MuJoCo dexterous manipulation studio combining opposing vector fields, evolved tactile reflexes, active head gaze, 46 deformable/articulated objects, human keyframe imitation, and a pluggable VLA API kit."
 deepDivePost: "./dexforgevla-deep-dive.md"
 ---
 
 # DexForgeVLA at a Glance
 
-> **TL;DR:** We built **[DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)** — an open-source, **28-DoF dexterous robotic manipulation studio** (Franka Panda 7-DoF arm + Shadow Dexterous 18-DoF hand + Active 3-DOF `1280×720` head camera gimbal) engineered to run on a **4 GiB laptop GPU (or CPU)** with **zero Isaac Sim**. It pairs geometry-aware graspability, an evolved `879 KB` neural tactile reflex, 46 rigid/deformable/articulated objects, human N-keyframe cross-object imitation, standalone **Windows/Linux/macOS desktop apps**, and a **plug-and-play VLA Policy API Kit**.
+> **Core Philosophy:** Use **simulation's total freedom and controllability** (omniscient 3D geometry, 28-zone touch, human keyframe teaching, instant multi-physics resets) to forge and distill policies that survive the **real world's constrained, noisy, and limited controls**.
+>
+> **TL;DR:** **[DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)** (`v1.0.0`) is an open-source **28-DoF dexterous manipulation & imitation-learning studio** (Franka Panda 7-DoF arm + Shadow Dexterous 18-DoF hand + Active 3-DOF `1280×720` head camera gimbal) built to run on a **4 GiB laptop GPU or CPU** with **zero Isaac Sim** — featuring an **easy pluggable VLA Policy API Kit (`vla_api/`)** and one-click **Windows, Linux & macOS desktop apps**.
 >
 > *Want the full technical post-mortem with every experiment and architecture diagram? Read the [Complete Engineering Deep-Dive](./dexforgevla-deep-dive.md).*
 
-![DexForgeVLA Expanded Workbench with Pure-Python Articulated Lemon Squeezer](./images/desktop_usdcraft_expanded_workbench.png)
+<video autoplay controls playsinline muted loop preload="metadata" poster="./images/desktop_usdcraft_expanded_workbench.png" style="width:100%; border-radius:10px;">
+  <source src="./videos/dexforgevla-teaser.mp4" type="video/mp4" />
+  Your browser does not support embedded MP4 playback. Watch <a href="./videos/dexforgevla-teaser.mp4">dexforgevla-teaser.mp4</a> directly.
+</video>
+
+*27-second cursor-highlighted highlight reel: 3D free-orbit workbench → Opposing Vector-Field Grabability + live EGGROLL Pick & Lift (`+15.4 cm`, `175°` 2-sided grip) → Human Grasp Snapshots, 25-DoF joint sliders & N-Keyframe playback.*
 
 ---
 
@@ -75,15 +84,17 @@ python -m vla_api.cli --policy http://127.0.0.1:8000 --object soda_can --instruc
 
 ---
 
-## What's Next
+## Honest Status (`v1.0.0`), What Needs Work & Call for Contributors
 
-- Scaling **`TinyTactVLA v2` (28-DoF)** across all 46 rigid, soft, cloth, rod, and articulated assets.
-- Tackling the hardest frontier: deformable **`flex_cloth` (`45.5%`)** and hinged **`articulated` (`40.0%`)** manipulation.
-- Launching a **zero-install browser WebAssembly studio (`mujoco_wasm` + `onnxruntime-web` EGGROLL)** and **smartphone-video → `★ Ideal Grasp`** keyframe extraction.
+**`v1.0.0` is our first public release — it is NOT yet finished, polished software.** We are executing continuously to make DexForgeVLA an effortless pluggable simulator and imitation-learning platform, and we released early so **open-source contributors** can help build this vision:
+
+- **What still needs major improvement:** Deformable **`flex_cloth` (`45.5%`)** and hinged **`articulated` (`40.0%`)** reliability; scaling **`TinyTactVLA v2` (28-DoF)** imitation training across all 46 USDCraft assets with stronger sim-to-real domain randomization; turnkey community adapters for OpenVLA/Octo/π0/SmolVLA; real-robot hardware bridges; GPU desktop builds; and a zero-install **`mujoco_wasm`** web studio.
+- **Want to contribute?** Plug in your VLA, open an issue, submit a PR, or add new multi-physics assets at [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA).
 
 ---
 
 ## Try It or Dive Deeper
 
-- **Source Code & Standalone Desktop Apps (Windows, Linux, macOS):** [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)
-- **Full Technical Post-Mortem (all 20 visuals, benchmark tables & failure analyses):** [Building DexForgeVLA — Complete Deep-Dive](./dexforgevla-deep-dive.md)
+- **One-Click Desktop Apps (Windows, Linux & macOS):** [Download DexForgeVLA v1.0.0](https://github.com/Anurag9689/DexForgeVLA/releases/tag/v1.0.0)
+- **Source Code & VLA Policy API Kit:** [github.com/Anurag9689/DexForgeVLA](https://github.com/Anurag9689/DexForgeVLA)
+- **Full Technical Post-Mortem (full 49s walkthrough video, all 20 visuals, benchmark tables & failure analyses):** [Building DexForgeVLA — Complete Deep-Dive](./dexforgevla-deep-dive.md)

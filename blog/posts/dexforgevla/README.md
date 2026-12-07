@@ -1,14 +1,17 @@
 # DexForgeVLA Blog Bundle (Website Handoff)
 
-Self-contained Markdown blog posts and images ready to import into a GitHub Pages / Astro / Next.js / Hugo / Jekyll portfolio website.
+Self-contained Markdown blog posts, web-optimized H.264 walkthrough videos, and high-res screenshots ready to import into a GitHub Pages / Astro / Next.js / Hugo / Jekyll portfolio website.
 
 ## Contents
-- `dexforgevla-deep-dive.md` — Full engineering deep-dive (~14 min read, all 11 phases, architecture Mermaid diagram, verified benchmark tables, failure post-mortems, VLA API Kit guide, and all 20 screenshots).
-- `dexforgevla-glance-summary.md` — Concise 2-minute glanceable summary for visitors skimming the project.
-- `images/` — All 20 PNG screenshots referenced via relative `./images/<filename>.png` paths (8.4 MB total).
+- `dexforgevla-deep-dive.md` — Full engineering deep-dive (~14 min read, embedded 49s cursor-highlighted walkthrough video, architecture Mermaid diagram, verified benchmark tables, failure post-mortems, VLA API Kit guide, and 20 screenshots).
+- `dexforgevla-glance-summary.md` — Concise 2-minute glanceable summary with an embedded 27s cursor-highlighted teaser loop.
+- `videos/` — Browser-ready H.264 (`yuv420p`, `+faststart`, `1280×720`, 24 FPS) MP4 demos with animated mouse cursor, glowing click-ripple highlights, and chapter badges:
+  - `videos/dexforgevla-walkthrough.mp4` (`4.80 MB`, `49.0 s` — full 5-chapter studio tour)
+  - `videos/dexforgevla-teaser.mp4` (`3.49 MB`, `27.8 s` — punchy highlight loop)
+- `images/` — All 20 PNG screenshots (`8.4 MB` total) referenced via relative `./images/<filename>.png` paths.
 
 ## Notes for Website Integration
-- Both posts include standard YAML frontmatter (`title`, `subtitle`, `slug`, `date`, `readingTime`, `author`, `tags`, `repoUrl`, `coverImage`, `summary`).
-- All image links use portable relative `./images/...` paths (no local machine absolute paths).
-- Cross-links between `dexforgevla-deep-dive.md` and `dexforgevla-glance-summary.md` use relative Markdown links; adjust to your site's routing format (e.g., `/blog/dexforgevla-deep-dive`) if needed.
+- Both posts include standard YAML frontmatter (`title`, `subtitle`, `slug`, `date`, `readingTime`, `author`, `tags`, `repoUrl`, `releaseUrl`, `coverImage`, `demoVideo`, `summary`).
+- Videos are embedded with standard HTML5 `<video controls playsinline muted loop poster="./images/...">` blocks (works directly in Astro, Next.js/MDX, Hugo, Jekyll, and GitHub Pages).
+- All media links use portable relative `./videos/...` and `./images/...` paths (zero local machine absolute paths).
 - `dexforgevla-deep-dive.md` contains one standard Mermaid `flowchart TD` diagram block.

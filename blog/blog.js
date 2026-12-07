@@ -437,6 +437,11 @@
 
     let htmlBody = marked.parse(protectedMd);
     htmlBody = htmlBody.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, i) => esc(mathTokens[Number(i)]));
+    // Rewrite relative ./ paths inside raw HTML embeds (<video poster>, <source src>, <a href="./videos/...">) BEFORE DOM mount
+    htmlBody = htmlBody.replace(
+      /\b(src|poster|href)="(\.\/[^"]+)"/gi,
+      (_, attr, val) => `${attr}="${esc(resolvePostLink(val, post))}"`
+    );
 
     const restoreMathText = (s) =>
       String(s).replace(/@@MATH_TOKEN_(\d+)@@/g, (_, i) => mathTokens[Number(i)]);
@@ -470,6 +475,7 @@
         <div class="article-meta">
           <span>By <strong>${esc(post.author || "Anurag Pandey")}</strong></span>
           ${post.repoUrl ? `<span>·</span><a href="${esc(post.repoUrl)}" target="_blank" rel="noopener">Source Repository ↗</a>` : ""}
+          ${post.releaseUrl ? `<span>·</span><a href="${esc(post.releaseUrl)}" target="_blank" rel="noopener">Release v1.0.0 ↗</a>` : ""}
           ${post.mdPath ? `<span>·</span><a href="${esc(post.mdPath)}" target="_blank">Raw Markdown ↗</a>` : ""}
         </div>
         <div class="post-tags">${tagsHtml}</div>

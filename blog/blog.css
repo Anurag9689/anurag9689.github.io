@@ -645,6 +645,18 @@ a:hover {
   line-height: 1.45;
 }
 
+/* Embedded HTML5 Videos */
+.prose video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 18px 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0f172a;
+}
+
 /* Mermaid Diagrams */
 .mermaid-wrap {
   margin: 22px 0;

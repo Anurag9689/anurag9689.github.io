@@ -113,7 +113,7 @@ def build():
         base_dir_rel = md_path.parent.relative_to(BLOG_DIR).as_posix()
         md_rel = md_path.relative_to(BLOG_DIR).as_posix()
 
-        # Verify all relative image references inside Markdown body
+        # Verify all relative image & HTML media references inside Markdown body
         for img_match in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", body):
             img_ref = img_match.group(1).strip().split()[0]
             if not img_ref.startswith(("http://", "https://", "/")):
@@ -121,12 +121,34 @@ def build():
                 if not target.exists():
                     broken_images.append((md_rel, img_ref))
 
+        for html_ref_match in re.finditer(r'(?:src|poster|href)="(\./[^"]+)"', body):
+            ref = html_ref_match.group(1).strip()
+            if ref.endswith(".md"):
+                continue
+            target = (md_path.parent / ref).resolve()
+            if not target.exists():
+                broken_images.append((md_rel, ref))
+
         cover_rel = ""
         if meta.get("coverImage"):
             cover_target = (md_path.parent / meta["coverImage"]).resolve()
             if not cover_target.exists():
                 broken_images.append((md_rel, meta["coverImage"]))
             cover_rel = resolve_rel_path(md_path, meta["coverImage"])
+
+        demo_video_rel = ""
+        if meta.get("demoVideo"):
+            v_target = (md_path.parent / meta["demoVideo"]).resolve()
+            if not v_target.exists():
+                broken_images.append((md_rel, meta["demoVideo"]))
+            demo_video_rel = resolve_rel_path(md_path, meta["demoVideo"])
+
+        teaser_video_rel = ""
+        if meta.get("teaserVideo"):
+            tv_target = (md_path.parent / meta["teaserVideo"]).resolve()
+            if not tv_target.exists():
+                broken_images.append((md_rel, meta["teaserVideo"]))
+            teaser_video_rel = resolve_rel_path(md_path, meta["teaserVideo"])
 
         companion_ref = meta.get("companionPost") or meta.get("deepDivePost") or ""
         companion_type = (
@@ -161,7 +183,10 @@ def build():
                 "author": meta.get("author", "Anurag Pandey"),
                 "tags": meta.get("tags", []),
                 "repoUrl": meta.get("repoUrl", ""),
+                "releaseUrl": meta.get("releaseUrl", ""),
                 "coverImage": cover_rel,
+                "demoVideo": demo_video_rel,
+                "teaserVideo": teaser_video_rel,
                 "summary": summary,
                 "baseDir": base_dir_rel,
                 "mdPath": md_rel,
