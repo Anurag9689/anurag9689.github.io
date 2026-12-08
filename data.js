@@ -963,6 +963,9 @@ window.INSPECTOR_DATA = {
     ],
     stack: ["Go 1.20+", "Flutter 3.x / Dart", "LiveKit WebRTC SFU", "WebRTC Data Channels", "JWT", "Concurrent sync.Map"],
     links: [
+      { label: "Live App", url: "https://chess.feignbird.live" },
+      { label: "4-Part Guide", url: "blog/index.html?series=Chess%20Stream%20Arena%20Guide" },
+      { label: "Android APK Release", url: "https://github.com/Anurag9689/chess_stream/releases/latest" },
       { label: "GitHub Repo", url: "https://github.com/Anurag9689/chess_stream" }
     ]
   },

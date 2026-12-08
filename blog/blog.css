@@ -645,6 +645,21 @@ a:hover {
   line-height: 1.45;
 }
 
+.prose p[align="center"] {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.prose p[align="center"] img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  display: inline-block;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
 /* Embedded HTML5 Videos */
 .prose video {
   display: block;
