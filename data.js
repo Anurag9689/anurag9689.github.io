@@ -930,38 +930,38 @@ window.INSPECTOR_DATA = {
 
   "proj-chess-stream": {
     id: "proj-chess-stream",
-    code: "PROJ // 07",
+    code: "PROJ // 03",
     category: "Backend, WebRTC & Agents",
-    title: "chess_stream — Cross-Platform 1v1 Live Video & WebRTC Data-Channel Chess Arena",
-    subtitle: "Flutter 3.x (3,293 LOC Dart) + Go 1.20+ Matchmaking Coordinator + LiveKit WebRTC SFU",
-    timeline: "Jul 2023 – Oct 2026",
-    commits: "chess_stream & reactube_project",
-    role: "Sole Architect & Full-Stack Developer",
-    metricBadge: "Go + Flutter + WebRTC SFU",
+    title: "Chess Stream Arena — Live 1v1 P2P WebRTC Video Chess (Web & Android)",
+    subtitle: "Flutter Web + Android APK (CI/CD) · Hardened ~12 MB Go Coordinator on GCP ($0/mo) · Direct P2P + LiveKit Fallback",
+    timeline: "Jul 2023 – Dec 2026",
+    commits: "chess_stream (Production GCP + Cloudflare Pages + APK Releases)",
+    role: "Sole Architect & Full-Stack Engineer",
+    metricBadge: "Live Web & APK ($0/mo) · 4-Part Guide",
     filterTag: "systems",
-    summary: "A cross-platform real-time 1v1 video and blitz chess application combining a concurrent Go matchmaking server with LiveKit WebRTC SFU media streams and lossless peer-to-peer WebRTC Data Channels for sub-millisecond move and clock synchronization.",
-    problem: "Playing blitz chess over video call typically requires juggling Zoom/Discord alongside a separate browser tab, while relaying moves through REST APIs introduces lag into increment chess clocks.",
+    summary: "A live, zero-signup 1v1 video, audio, chat, and blitz chess arena (chess.feignbird.live + auto-built Android APK) using hybrid Direct P2P WebRTC with automatic 8s LiveKit Cloud fallback, 3-layer Turnstile/SHA-256 PoW security, and a ~12 MB Go backend co-hosted at $0/mo on GCP.",
+    problem: "Running live 1v1 video chess reliably at $0/month without forcing account signups, leaking server egress bandwidth, or letting bots exhaust media relay quota.",
     pipeline: [
-      { step: "01", name: "Go Matchmaker", desc: "Lock-free sync.Map queue + 6-digit private room codes" },
-      { step: "02", name: "LiveKit JWT Mint", desc: "Stateless room token generation & SFU negotiation" },
-      { step: "03", name: "WebRTC Video/Audio", desc: "1v1 camera & mic streaming in Flutter 3.x UI" },
-      { step: "04", name: "WebRTC Data Channel", desc: "Lossless P2P chess moves, increment clocks & chat" }
+      { step: "01", name: "3-Layer Auth & WAF", desc: "Cloudflare WAF + Turnstile (Web) / SHA-256 PoW (Android) → 24h JWT" },
+      { step: "02", name: "Hardened Go (~12 MB)", desc: "Signaling WS, sync.Map queues, TTL rooms & systemd MemoryMax=128M" },
+      { step: "03", name: "Hybrid P2P → LiveKit", desc: "Direct P2P WebRTC first (~80% matches), seamless 8s LiveKit fallback" },
+      { step: "04", name: "CI/CD Web & Android", desc: "Cloudflare Pages Web deploy + automated GitHub Releases Android APK" }
     ],
     deepDive: [
       {
-        title: "Stateless Go Matchmaking & LiveKit Token Coordinator",
-        detail: "Built a lightweight Go 1.20+ HTTP service using concurrent `sync.Map` structures to pair players via a public FIFO matchmaking queue or 6-digit private room codes, minting cryptographically signed LiveKit JWT room tokens."
+        title: "Hybrid Transport, 3-Layer Security & $0/mo Production Stack",
+        detail: "Direct P2P WebRTC carries video, audio, millisecond clocks, and chess moves with zero VM video egress; strict firewalls auto-switch in 8s to LiveKit Cloud with `sync_state` move reconciliation. Co-hosted on an Always Free GCP `e2-micro` VM (`MemoryMax=128M`). See the linked **4-Part Guide** for all 14 screenshots and Mermaid architecture."
       },
       {
-        title: "3,293-Line Flutter 3.x Client with WebRTC Data Channel Protocol",
-        detail: "Synchronizes algebraic chess moves, Fischer increment countdown clocks, draw/resign states, and live chat directly over reliable WebRTC Data Channels alongside low-latency 1v1 camera/microphone tiles."
+        title: "Client-Side Lichess Open-Source Roadmap",
+        detail: "Planned 6-phase zero-server-load upgrade integrating Lichess's open-source `chessground` + `dartchess` board, premoves, SVG themes/sounds, offline opening explorer, and 100% local post-game Stockfish WASM / `multistockfish` analysis."
       }
     ],
     benchmarks: [
-      { metric: "Move & Clock Sync Transport", baseline: "Centralized HTTP Polling", result: "WebRTC Reliable Data Channels", delta: "Sub-10ms P2P State Sync" },
-      { metric: "Client Codebase Scale", baseline: "Cross-Platform Mobile/Web/Desktop", result: "3,293 LOC Dart (Flutter 3.x)", delta: "+ Concurrent Go Coordinator" }
+      { metric: "Production Hosting & Egress", baseline: "Central SFU Relay ($30+/mo)", result: "$0.00 / mo (~12 MB Go RAM)", delta: "~80% Direct P2P (0 Relay Minutes)" },
+      { metric: "Release & Documentation", baseline: "Local Prototype", result: "Live Web + Auto-Built Android APK", delta: "4-Part Illustrated Guide (14 PNGs)" }
     ],
-    stack: ["Go 1.20+", "Flutter 3.x / Dart", "LiveKit WebRTC SFU", "WebRTC Data Channels", "JWT", "Concurrent sync.Map"],
+    stack: ["Go", "Flutter / Dart", "Direct P2P WebRTC", "LiveKit Cloud", "Cloudflare (Pages, Turnstile, WAF)", "GCP (e2-micro, Caddy)", "GitHub Actions CI/CD"],
     links: [
       { label: "Live App", url: "https://chess.feignbird.live" },
       { label: "4-Part Guide", url: "blog/index.html?series=Chess%20Stream%20Arena%20Guide" },
@@ -1401,6 +1401,6 @@ window.SKILL_NODES = [
   {
     name: "AWS / GCP (VM, GCS) & Docker",
     category: "Systems, Backend & Cloud",
-    items: ["proj-quizzer", "api-103", "iit-mandi-health", "proj-synchub", "edu-ggsipu", "gail-backend"]
+    items: ["proj-quizzer", "proj-chess-stream", "api-103", "iit-mandi-health", "proj-synchub", "edu-ggsipu", "gail-backend"]
   }
 ];

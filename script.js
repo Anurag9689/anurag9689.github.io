@@ -119,8 +119,8 @@
   const PROJECT_ITEMS = [
     { id: "proj-dexgraspvla", cat: "robotics" },
     { id: "proj-quizzer", cat: "backend" },
-    { id: "proj-welding-mujoco", cat: "robotics" },
     { id: "proj-chess-stream", cat: "backend" },
+    { id: "proj-welding-mujoco", cat: "robotics" },
     { id: "proj-npc-world", cat: "backend" },
     { id: "proj-synchub", cat: "backend" },
     { id: "proj-food101", cat: "aiml" },
