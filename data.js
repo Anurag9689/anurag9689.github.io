@@ -1266,7 +1266,7 @@ window.INSPECTOR_DATA = {
     subtitle: "University School of Automation & Robotics (USAR), GGSIPU · East Delhi Campus",
     timeline: "Aug 2023 – Aug 2026",
     commits: "Enrollment: 00319071623",
-    role: "CGPA: 7.43 / 10 · 8th-Sem Dissertation: 36/40 (1st in Batch)",
+    role: "CGPA: 7.55 / 10 · 8th-Sem Dissertation: 36/40 (1st in Batch)",
     summary: "Completed B.Tech in AI & ML (Lateral Entry after Diploma) with an upward semester SGPA trajectory (6.92 → 7.43 → 7.92), 9 'O' (Outstanding ≥ 90/100) practical/course grades, and the #1 ranked 8th-semester major dissertation in the batch.",
     problem: "Combining rigorous academic research in robotics and deep learning with concurrent production engineering at Terafac Technologies and AWS Cloud Club leadership.",
     pipeline: [
